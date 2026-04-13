@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #08131d;
+  --panel: rgba(11, 18, 28, 0.7);
+  --panel-strong: rgba(15, 26, 38, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #eef6ff;
+  --muted: #9ab0c2;
+  --accent: #ffb84d;
+  --accent-soft: rgba(255, 184, 77, 0.18);
+  --success: #49ea8c;
+  --danger: #ff6e63;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(73, 120, 184, 0.2), transparent 30%),
+    radial-gradient(circle at 82% 12%, rgba(255, 184, 77, 0.12), transparent 24%),
+    linear-gradient(180deg, #09131f 0%, #071018 100%);
+  color: var(--text);
+  font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  pointer-events: none;
+}
+
+.hud__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.hud__row--comparison {
+  width: 100%;
+  align-items: stretch;
+  margin-top: auto;
+}
+
+.panel {
+  pointer-events: auto;
+  border: 1px solid var(--panel-border);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.panel--intro {
+  max-width: min(560px, 100%);
+  padding: 20px 22px 18px;
+  border-color: rgba(255, 184, 77, 0.24);
+}
+
+.panel--intro h1 {
+  margin: 0.15rem 0 0.45rem;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.panel--intro p,
+.switch-panel__copy p,
+.panel--hint {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.eyebrow,
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.switch-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 18px 18px 20px;
+  min-width: min(460px, 100%);
+  border-color: rgba(73, 234, 140, 0.18);
+}
+
+.switch-panel__copy {
+  max-width: 300px;
+}
+
+.switch-panel__copy .value {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f8fbff;
+}
+
+.switch-panel__copy p {
+  font-size: 0.92rem;
+}
+
+.metric-panel {
+  min-width: min(250px, 100%);
+  padding: 18px 20px;
+  margin-left: auto;
+  border-color: rgba(255, 184, 77, 0.22);
+}
+
+.metric-panel--comparison {
+  flex: 1 1 280px;
+  margin-left: 0;
+}
+
+.metric-panel--vliw {
+  border-color: rgba(73, 234, 140, 0.22);
+}
+
+.metric-panel--standard {
+  border-color: rgba(255, 184, 77, 0.22);
+}
+
+.metric-panel--comparison .metric-panel__value {
+  margin-top: 0.3rem;
+}
+
+.metric-panel__value {
+  margin-top: 0.2rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 0.9;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(255, 184, 77, 0.22);
+}
+
+.metric-panel__meta {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.panel--hint {
+  align-self: flex-start;
+  max-width: 380px;
+  padding: 14px 18px;
+  font-size: 0.94rem;
+}
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 44px;
+  flex: 0 0 auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.toggle__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.toggle__track::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 10px;
+  width: 18px;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0.65;
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.74)),
+    var(--accent);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.toggle input:checked + .toggle__track {
+  background:
+    linear-gradient(180deg, rgba(73, 234, 140, 0.22), rgba(73, 234, 140, 0.1)),
+    rgba(73, 234, 140, 0.18);
+  border-color: rgba(73, 234, 140, 0.55);
+  box-shadow: 0 0 0 1px rgba(73, 234, 140, 0.16), 0 0 30px rgba(73, 234, 140, 0.14);
+}
+
+.toggle input:checked + .toggle__track .toggle__thumb {
+  transform: translateX(42px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.74)),
+    var(--success);
+}
+
+@media (max-width: 780px) {
+  .hud {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .hud__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .switch-panel,
+  .metric-panel,
+  .panel--hint {
+    width: 100%;
+    min-width: 0;
+  }
+}
